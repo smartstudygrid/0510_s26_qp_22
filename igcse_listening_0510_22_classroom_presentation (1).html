@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge IGCSE 0510/22 Listening Exam — Classroom Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Custom smooth slide transitions */
+    .slide-panel {
+      display: none;
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .slide-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom scrollbar for long question lists on smaller projectors */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Range slider styling for audio scrubber */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: #334155;
+      height: 0.45rem;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -4px;
+      background-color: #38bdf8;
+      height: 1rem;
+      width: 1rem;
+      border-radius: 999px;
+      box-shadow: 0 0 0 2px #0f172a;
+    }
+
+    /* Print styles: Print ONLY the 1-page student answer sheet cleanly with ~1 inch outer margins */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 22mm 24mm;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      header,
+      main,
+      footer,
+      #answerSheetToolbar {
+        display: none !important;
+      }
+      #answerSheetModal {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #printableSheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-28">
+
+  <!-- Hidden HTML5 Audio Element linked to 0510_s26_sf_22.mp3 -->
+  <audio id="examAudio" src="0510_s26_sf_22.mp3" preload="metadata"></audio>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Exam Badge -->
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-500 text-slate-950 font-extrabold px-3 py-1.5 rounded-lg text-sm tracking-wide">
+          IGCSE 0510/22
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">English as a Second Language — Paper 2 Listening</h1>
+          <p class="text-xs text-slate-400">May/June 2026 • Classroom Projector Mode</p>
+        </div>
+      </div>
+
+      <!-- Slide Switcher Pills -->
+      <nav aria-label="Slide Navigation" class="flex items-center gap-1.5 flex-wrap">
+        <button onclick="goToSlide(0)" data-nav="0" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-600 text-white">
+          Instructions
+        </button>
+        <button onclick="goToSlide(1)" data-nav="1" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Ex 1 <span class="hidden md:inline text-slate-400 font-normal">(Q1–8)</span>
+        </button>
+        <button onclick="goToSlide(2)" data-nav="2" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Ex 2 <span class="hidden md:inline text-slate-400 font-normal">(Q9–18)</span>
+        </button>
+        <button onclick="goToSlide(3)" data-nav="3" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Ex 3 <span class="hidden md:inline text-slate-400 font-normal">(Q19–26)</span>
+        </button>
+        <button onclick="goToSlide(4)" data-nav="4" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Ex 4 <span class="hidden md:inline text-slate-400 font-normal">(Q27–32)</span>
+        </button>
+        <button onclick="goToSlide(5)" data-nav="5" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">
+          Ex 5 <span class="hidden md:inline text-slate-400 font-normal">(Q33–40)</span>
+        </button>
+        <button onclick="goToSlide(6)" data-nav="6" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-900/70 text-emerald-300 border border-emerald-700/50 hover:bg-emerald-800">
+          Answer Key
+        </button>
+        <button onclick="openAnswerSheetModal()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1.5 shadow-sm" title="View, Print, or Save 1-Page Student Answer Sheet as PDF">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden sm:inline">Student Sheet</span>
+        </button>
+      </nav>
+
+      <!-- Prev / Next Arrows -->
+      <div class="flex items-center gap-2">
+        <button onclick="prevSlide()" id="btnPrev" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-sm font-semibold transition">
+          ← Prev
+        </button>
+        <button onclick="nextSlide()" id="btnNext" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-sm font-semibold transition">
+          Next →
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 0: EXAM COVER & CANDIDATE INSTRUCTIONS                          -->
+    <!-- ===================================================================== -->
+    <section id="slide-0" class="slide-panel active">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-sky-900 text-white p-8 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <span class="uppercase tracking-widest text-xs font-bold bg-white/10 px-3 py-1 rounded-full text-sky-300">
+              Cambridge International Education • Cambridge IGCSE™
+            </span>
+            <span class="text-sm font-semibold text-slate-300">Syllabus 0510 / Paper 22</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+            English as a Second Language — Listening
+          </h2>
+          <p class="text-lg text-sky-200 font-medium">
+            Approximately 50 minutes (including 6 minutes' transfer time) • Total Marks: 40
+          </p>
+          <p class="text-xs text-sky-300/90 mt-3 font-medium">
+            Created by Amanullah Khan • +966568959394 • amankhan@smartstudygrid.com
+          </p>
+        </div>
+
+        <div class="p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-5">
+            <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold">i</span>
+              Instructions for Candidates
+            </h3>
+            <ul class="space-y-3 text-base sm:text-lg text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-600 shrink-0"></span>
+                <span>There are <strong>40 questions</strong> across <strong>5 exercises</strong> on this paper. Answer all questions.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-600 shrink-0"></span>
+                <span>Read the questions carefully on the screen before each recording begins. You will hear every recording <strong>twice</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-600 shrink-0"></span>
+                <span>Mark your answers clearly on your <strong>multiple choice answer sheet</strong> using a soft pencil (type B or HB).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-600 shrink-0"></span>
+                <span>Shade <strong>one letter only</strong> for Questions 1 to 40. Do not use correction fluid or tape.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sky-600 shrink-0"></span>
+                <span>Dictionaries are <strong>not</strong> allowed. Each correct answer scores one mark.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Exam Structure Overview Card -->
+          <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Paper Overview</h4>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center p-2.5 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-800">Exercise 1</span>
+                  <span class="text-slate-600">Q1 – Q8 (8 marks)</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-800">Exercise 2</span>
+                  <span class="text-slate-600">Q9 – Q18 (10 marks)</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-800">Exercise 3</span>
+                  <span class="text-slate-600">Q19 – Q26 (8 marks)</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-800">Exercise 4</span>
+                  <span class="text-slate-600">Q27 – Q32 (6 marks)</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-white rounded-lg border border-slate-200">
+                  <span class="font-bold text-slate-800">Exercise 5</span>
+                  <span class="text-slate-600">Q33 – Q40 (8 marks)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+              <button onclick="goToSlide(1)" class="w-full py-3.5 px-5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl shadow transition flex items-center justify-center gap-2 text-base">
+                <span>Begin Exercise 1</span>
+                <span>→</span>
+              </button>
+              <button onclick="openAnswerSheetModal()" class="w-full py-2.5 px-4 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Print / Save 1-Page Answer Sheet (PDF)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 1: EXERCISE 1 (QUESTIONS 1 - 8, VISUAL MULTIPLE CHOICE)         -->
+    <!-- ===================================================================== -->
+    <section id="slide-1" class="slide-panel">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="bg-sky-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 1</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Questions 1 – 8</h2>
+          </div>
+          <p class="text-slate-600 mt-1 text-base">
+            You will hear eight short recordings. For each question, choose the correct answer, <strong>A, B, C or D</strong>. You will hear each recording twice.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+          <span class="text-xs font-bold text-slate-500 px-2">Filter View:</span>
+          <button onclick="filterEx1('all')" id="ex1-btn-all" class="ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All (1–8)</button>
+          <button onclick="filterEx1('1-4')" id="ex1-btn-1-4" class="ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white">Q1–4</button>
+          <button onclick="filterEx1('5-8')" id="ex1-btn-5-8" class="ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white">Q5–8</button>
+        </div>
+      </div>
+
+      <!-- Container populated by JS with crisp SVG illustrations for Q1-Q8 -->
+      <div id="ex1-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 2: EXERCISE 2 (QUESTIONS 9 - 18, 5 SHORT EXTRACTS)              -->
+    <!-- ===================================================================== -->
+    <section id="slide-2" class="slide-panel">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 2</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Questions 9 – 18</h2>
+        </div>
+        <p class="text-slate-600 mt-1 text-base">
+          You will hear five short recordings. For each question, choose the correct answer, <strong>A, B or C</strong>. You will hear each recording twice.
+        </p>
+      </div>
+
+      <div id="ex2-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 3: EXERCISE 3 (QUESTIONS 19 - 26, TALK ON USHUAIA)              -->
+    <!-- ===================================================================== -->
+    <section id="slide-3" class="slide-panel">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="bg-teal-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 3</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Questions 19 – 26 • The city of Ushuaia</h2>
+          </div>
+          <p class="text-slate-600 mt-1 text-base">
+            You will hear a geography student called Emma giving a class presentation about the city of Ushuaia, in southern Argentina. Choose the correct answer, <strong>A, B or C</strong>. You will hear the talk twice.
+          </p>
+        </div>
+      </div>
+
+      <div id="ex3-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 4: EXERCISE 4 (QUESTIONS 27 - 32, MULTIPLE MATCHING)            -->
+    <!-- ===================================================================== -->
+    <section id="slide-4" class="slide-panel">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="bg-amber-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 4</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Questions 27 – 32 • Six People Talking About Books</h2>
+        </div>
+        <p class="text-slate-600 mt-1 text-base">
+          You will hear six people talking about the book they're currently reading. For <strong>Questions 27–32</strong>, choose from the list (<strong>A–H</strong>) which idea each speaker expresses. Use each letter only once. There are two extra letters which you do not need to use. You will hear the recordings twice.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Statements A - H -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+            Statements (A – H)
+          </h3>
+          <div id="ex4-statements" class="space-y-3"></div>
+        </div>
+
+        <!-- Speakers 1 - 6 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4 pb-2 border-b border-slate-200">
+            Speakers (Questions 27 – 32)
+          </h3>
+          <div id="ex4-speakers" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 5: EXERCISE 5 (QUESTIONS 33 - 40, INTERVIEW WITH SCOTT)         -->
+    <!-- ===================================================================== -->
+    <section id="slide-5" class="slide-panel">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="bg-purple-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 5</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Questions 33 – 40 • Interview with Scott (Sound Engineer)</h2>
+        </div>
+        <p class="text-slate-600 mt-1 text-base">
+          You will hear an interview with Scott, a sound engineer who helps create the perfect sound for musicians. For each question, choose the correct answer, <strong>A, B or C</strong>. You will hear the interview twice.
+        </p>
+      </div>
+
+      <div id="ex5-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 6: MARK SCHEME / EXERCISE-BY-EXERCISE ANSWER REVEAL             -->
+    <!-- ===================================================================== -->
+    <section id="slide-6" class="slide-panel">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="bg-emerald-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Mark Scheme</span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Official Answer Key (0510/22 June 2026)</h2>
+          </div>
+          <p class="text-slate-600 mt-1 text-base">
+            Click <strong>"Reveal Answers"</strong> on each exercise card below to review answers step-by-step with your class.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="revealAllAnswers(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow transition">
+            Reveal All 40 Answers
+          </button>
+          <button onclick="revealAllAnswers(false)" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold transition">
+            Hide All
+          </button>
+        </div>
+      </div>
+
+      <div id="answers-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- FIXED BOTTOM AUDIO CONTROL BAR (0510_s26_sf_22.mp3)                     -->
+  <!-- ======================================================================= -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur border-t border-slate-800 text-white shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+
+      <!-- Track Info & Optional Local File Loader Fallback -->
+      <div class="flex items-center gap-3 min-w-[210px]">
+        <div id="audioPulse" class="w-3 h-3 rounded-full bg-slate-600 transition-colors"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="trackLabel" class="text-sm font-bold text-white">0510_s26_sf_22.mp3</span>
+            <span id="audioStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">Ready</span>
+          </div>
+          <label class="text-[11px] text-sky-400 hover:text-sky-300 underline cursor-pointer">
+            Load different MP3 file...
+            <input type="file" id="audioFilePicker" accept="audio/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Primary Transport Controls: Play, Pause, Stop -->
+      <div class="flex items-center gap-2.5">
+        <button id="btnPlay" onclick="playAudio()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-sm shadow-lg shadow-emerald-950/50 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play</span>
+        </button>
+
+        <button id="btnPause" onclick="pauseAudio()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-sm shadow-lg shadow-amber-950/40 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span>Pause</span>
+        </button>
+
+        <button id="btnStop" onclick="stopAudio()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-sm shadow-lg shadow-rose-950/50 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+          <span>Stop</span>
+        </button>
+      </div>
+
+      <!-- Progress Scrubber & Timestamps -->
+      <div class="flex items-center gap-3 flex-grow max-w-md w-full sm:w-auto">
+        <span id="currentTime" class="text-xs font-mono text-slate-300 w-11 text-right">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" class="w-full" aria-label="Audio progress" />
+        <span id="totalDuration" class="text-xs font-mono text-slate-400 w-11">00:00</span>
+      </div>
+    </div>
+
+    <!-- Non-intrusive inline toast banner for missing 0510_s26_sf_22.mp3 notification -->
+    <div id="audioToast" class="hidden bg-amber-500/15 border-t border-amber-500/30 text-amber-200 text-xs px-4 py-1.5 text-center">
+      Could not auto-load <strong>0510_s26_sf_22.mp3</strong> from the current directory. Make sure <code>0510_s26_sf_22.mp3</code> is in the same folder as this HTML file, or click <strong>"Load different MP3 file..."</strong> above.
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- 1-PAGE PRINTABLE / PDF STUDENT ANSWER SHEET MODAL                       -->
+  <!-- ======================================================================= -->
+  <div id="answerSheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <!-- Action Toolbar (Hidden when printing) -->
+    <div id="answerSheetToolbar" class="max-w-4xl mx-auto mb-4 bg-slate-900 text-white rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xl border border-slate-700">
+      <div>
+        <h3 class="font-bold text-base">1-Page Student Answer Sheet (A4 Print / PDF Ready)</h3>
+        <p class="text-xs text-slate-300">Click <strong>Print / Save as PDF</strong> and select <em>"Save as PDF"</em> in your print destination.</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="printStudentSheet()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow flex items-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Print / Save as PDF</span>
+        </button>
+        <button onclick="closeAnswerSheetModal()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">
+          Close ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Printable 1-Page Sheet Container (~1 inch outer padding on screen preview) -->
+    <div id="printableSheet" class="max-w-4xl mx-auto bg-white text-slate-950 rounded-2xl shadow-2xl border border-slate-300 p-10 sm:p-14">
+      <!-- Official-style Exam Header -->
+      <div class="border-2 border-slate-900 p-2.5 mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Cambridge IGCSE . English as Second Language 0510/0511/0991/0993</div>
+          <h2 class="text-lg font-extrabold tracking-tight text-slate-950">PAPER 2 LISTENING — MULTIPLE CHOICE ANSWER SHEET</h2>
+        </div>
+        <div class="text-right text-xs font-bold border-l-2 border-slate-900 pl-3">
+          <div>Paper 2 Listening</div>
+          <div>Total Marks: 40</div>
+        </div>
+      </div>
+
+      <!-- Candidate Details Grid (Row 1: Name, Centre, Candidate No. | Row 2: Class, Section, Date | Row 3: Exam Details) -->
+      <div class="space-y-1.5 mb-2 text-xs">
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-6 border border-slate-800 px-2 py-1.5 rounded">
+            <span class="font-bold uppercase text-[10px] text-slate-600 block">Candidate Name</span>
+            <div class="h-3.5 border-b border-dotted border-slate-400 mt-0.5"></div>
+          </div>
+          <div class="col-span-3 border border-slate-800 px-2 py-1.5 rounded">
+            <span class="font-bold uppercase text-[10px] text-slate-600 block">Centre Number</span>
+            <div class="grid grid-cols-5 gap-1 mt-0.5">
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+            </div>
+          </div>
+          <div class="col-span-3 border border-slate-800 px-2 py-1.5 rounded">
+            <span class="font-bold uppercase text-[10px] text-slate-600 block">Candidate Number</span>
+            <div class="grid grid-cols-4 gap-1 mt-0.5">
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+              <span class="h-4 border border-slate-500 block"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-4 border border-slate-800 px-2 py-1.5 rounded">
+            <span class="font-bold uppercase text-[10px] text-slate-600 block">Class</span>
+            <div class="h-3.5 border-b border-dotted border-slate-400 mt-0.5"></div>
+          </div>
+          <div class="col-span-4 border border-slate-800 px-2 py-1.5 rounded">
+            <span class="font-bold uppercase text-[10px] text-slate-600 block">Section</span>
+            <div class="h-3.5 border-b border-dotted border-slate-400 mt-0.5"></div>
+          </div>
+          <div class="col-span-4 border border-slate-800 px-2 py-1.5 rounded">
+            <span class="font-bold uppercase text-[10px] text-slate-600 block">Date</span>
+            <div class="h-3.5 border-b border-dotted border-slate-400 mt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Row 3: Exam Details (Year, Session M/J/N, Paper 2, Variant) -->
+        <div class="border border-slate-800 px-2.5 py-1.5 rounded flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
+          <span class="font-extrabold uppercase text-[10px] tracking-wider text-slate-800">Exam Details:</span>
+
+          <!-- Year (4 Boxes) -->
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold uppercase text-[10px] text-slate-700">Year</span>
+            <div class="flex items-center gap-0.5">
+              <span class="w-4 h-4 border border-slate-700 bg-white block"></span>
+              <span class="w-4 h-4 border border-slate-700 bg-white block"></span>
+              <span class="w-4 h-4 border border-slate-700 bg-white block"></span>
+              <span class="w-4 h-4 border border-slate-700 bg-white block"></span>
+            </div>
+          </div>
+
+          <!-- Session (M, J, N Checkboxes) -->
+          <div class="flex items-center gap-2">
+            <span class="font-bold uppercase text-[10px] text-slate-700">Session</span>
+            <label class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-900">
+              <span class="w-3.5 h-3.5 border border-slate-700 bg-white inline-block"></span>
+              <span>M <span class="font-normal text-slate-600">(March)</span></span>
+            </label>
+            <label class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-900">
+              <span class="w-3.5 h-3.5 border border-slate-700 bg-white inline-block"></span>
+              <span>J <span class="font-normal text-slate-600">(June)</span></span>
+            </label>
+            <label class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-900">
+              <span class="w-3.5 h-3.5 border border-slate-700 bg-white inline-block"></span>
+              <span>N <span class="font-normal text-slate-600">(November)</span></span>
+            </label>
+          </div>
+
+          <!-- Paper (Default '2') & Variant (1 Box) -->
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold uppercase text-[10px] text-slate-700">Paper</span>
+              <span class="w-4 h-4 border border-slate-800 bg-white font-extrabold text-[11px] text-slate-950 flex items-center justify-center leading-none">2</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold uppercase text-[10px] text-slate-700">Variant</span>
+              <span class="w-4 h-4 border border-slate-700 bg-white block"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Student Instructions -->
+      <div class="bg-slate-100 border border-slate-400 px-3 py-1 rounded mb-2 flex flex-wrap items-center justify-between text-[11px] font-medium">
+        <span><strong>Instructions:</strong> Use a soft pencil (B or HB). Shade <strong>one letter only</strong> for each question (Q1–Q40). Rub out any mistake cleanly.</span>
+        <span class="font-bold">Example: <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-slate-900 text-white text-[9px] font-bold ml-1">B</span></span>
+      </div>
+
+      <!-- 40 Questions Grid Populated by JS -->
+      <div id="studentSheetGrid" class="space-y-2"></div>
+
+      <!-- Footer Score Box & Author Credit -->
+      <div class="mt-2.5 pt-1.5 border-t-2 border-slate-900 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="text-slate-600 text-[10px] font-medium">
+          Created by Amanullah Khan • +966568959394 • amankhan@smartstudygrid.com
+        </div>
+        <div class="flex items-center gap-3 font-extrabold text-sm">
+          <span>TOTAL MARK:</span>
+          <span class="inline-block w-14 h-6 border-2 border-slate-900 rounded"></span>
+          <span>/ 40</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- EXAM DATA, RENDERING ENGINE & AUDIO CONTROLLER                          -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE EXAM CONTENT & MARK SCHEME DATA (0510/22 JUNE 2026)
+    // =========================================================================
+    const examData = {
+      ex1: [
+        { q: 1, text: "What has the boy forgotten to bring?", imgBase: "q1image" },
+        { q: 2, text: "What do the friends agree to do together on Saturday?", imgBase: "q2image" },
+        { q: 3, text: "Where does the woman want to go instead of the theatre?", imgBase: "q3image" },
+        { q: 4, text: "What did the boy enjoy doing most in Paris?", imgBase: "q4image" },
+        { q: 5, text: "Who told the girl about the music festival?", imgBase: "q5image" },
+        { q: 6, text: "Where is the boy going with his class?", imgBase: "q6image" },
+        { q: 7, text: "What problem did the man have while he was camping?", imgBase: "q7image" },
+        { q: 8, text: "How does the girl offer to help with the party preparations?", imgBase: "q8image" }
+      ],
+
+      ex2: [
+        {
+          intro: "You will hear a girl telling a friend about performing in a play.",
+          questions: [
+            {
+              q: 9,
+              text: "How did the girl feel during her performance?",
+              options: {
+                A: "confused by another actor's behaviour",
+                B: "frightened of forgetting what to say",
+                C: "surprised how noisy the audience were"
+              }
+            },
+            {
+              q: 10,
+              text: "What would the girl like to perform in next?",
+              options: {
+                A: "a crime drama",
+                B: "a musical",
+                C: "a comedy"
+              }
+            }
+          ]
+        },
+        {
+          intro: "You will hear a boy leaving a message for a friend about a new sports centre.",
+          questions: [
+            {
+              q: 11,
+              text: "What does the boy like most about the sports centre?",
+              options: {
+                A: "the range of activities",
+                B: "the low cost of admission",
+                C: "the helpfulness of the staff"
+              }
+            },
+            {
+              q: 12,
+              text: "What would the boy like his friend to do?",
+              options: {
+                A: "book a tennis court for them",
+                B: "provide some tennis coaching",
+                C: "advise him on tennis equipment"
+              }
+            }
+          ]
+        },
+        {
+          intro: "You will hear two friends talking about a new science documentary series.",
+          questions: [
+            {
+              q: 13,
+              text: "The friends agree that the documentary",
+              options: {
+                A: "has got a great presenter.",
+                B: "covers some interesting topics.",
+                C: "will be useful for some schoolwork."
+              }
+            },
+            {
+              q: 14,
+              text: "What does the girl say about the music in the documentary?",
+              options: {
+                A: "It goes well with the action.",
+                B: "It is similar to other programmes.",
+                C: "It can sometimes be annoying."
+              }
+            }
+          ]
+        },
+        {
+          intro: "You will hear a man telling a friend about a song he's writing.",
+          questions: [
+            {
+              q: 15,
+              text: "What is the song about?",
+              options: {
+                A: "a film he saw",
+                B: "a place he visited",
+                C: "someone he met"
+              }
+            },
+            {
+              q: 16,
+              text: "Why is it taking so long for the man to write the song?",
+              options: {
+                A: "He feels very tired at the moment.",
+                B: "He has too many other things to do.",
+                C: "He keeps being interrupted."
+              }
+            }
+          ]
+        },
+        {
+          intro: "You will hear a girl leaving a message about her new part-time job.",
+          questions: [
+            {
+              q: 17,
+              text: "What does the girl say is the biggest benefit of the job?",
+              options: {
+                A: "being given a staff discount",
+                B: "receiving a free meal during each shift",
+                C: "getting a bonus for each sale she makes"
+              }
+            },
+            {
+              q: 18,
+              text: "What does the girl say about her manager?",
+              options: {
+                A: "He tells some funny stories.",
+                B: "He's good at understanding customers.",
+                C: "He is more stylish than he thinks."
+              }
+            }
+          ]
+        }
+      ],
+
+      ex3: [
+        {
+          q: 19,
+          text: "The name Ushuaia roughly translates as",
+          options: {
+            A: "between two oceans.",
+            B: "city at the end of the world.",
+            C: "deep bay."
+          }
+        },
+        {
+          q: 20,
+          text: "Emma says that the climate in Ushuaia is surprisingly ...",
+          options: {
+            A: "windy.",
+            B: "mild.",
+            C: "wet."
+          }
+        },
+        {
+          q: 21,
+          text: "The first people settled in Ushuaia around ... years ago.",
+          options: {
+            A: "6000",
+            B: "10000",
+            C: "15000"
+          }
+        },
+        {
+          q: 22,
+          text: "In the late nineteenth century, a ... was established in the middle of Ushuaia.",
+          options: {
+            A: "prison",
+            B: "gold mine",
+            C: "port"
+          }
+        },
+        {
+          q: 23,
+          text: "Fishing, oil and ... are the three main industries in Ushuaia.",
+          options: {
+            A: "electronics",
+            B: "farming",
+            C: "tourism"
+          }
+        },
+        {
+          q: 24,
+          text: "A small railway into Ushuaia was originally used to transport",
+          options: {
+            A: "wood.",
+            B: "people.",
+            C: "stone."
+          }
+        },
+        {
+          q: 25,
+          text: "When visiting Ushuaia, Emma was surprised by",
+          options: {
+            A: "how many stars were visible.",
+            B: "how dark it was at night.",
+            C: "how long the daytime was."
+          }
+        },
+        {
+          q: 26,
+          text: "Emma was most impressed by how ... on her visit to Ushuaia.",
+          options: {
+            A: "varied the wildlife was",
+            B: "friendly the people were",
+            C: "unusual the architecture was"
+          }
+        }
+      ],
+
+      ex4: {
+        statements: [
+          { letter: "A", text: "It's not as action-packed as I was expecting." },
+          { letter: "B", text: "The main characters are all easy to like." },
+          { letter: "C", text: "It's inspiring me to read the author's other work." },
+          { letter: "D", text: "I find the plot quite hard to follow." },
+          { letter: "E", text: "What happens in it is predictable." },
+          { letter: "F", text: "It's extremely easy to read." },
+          { letter: "G", text: "One of the characters reminds me of someone I know." },
+          { letter: "H", text: "It's unlike any other book I've read." }
+        ],
+        speakers: [
+          { q: 27, label: "Speaker 1" },
+          { q: 28, label: "Speaker 2" },
+          { q: 29, label: "Speaker 3" },
+          { q: 30, label: "Speaker 4" },
+          { q: 31, label: "Speaker 5" },
+          { q: 32, label: "Speaker 6" }
+        ]
+      },
+
+      ex5: [
+        {
+          q: 33,
+          text: "What made Scott want to become a sound engineer?",
+          options: {
+            A: "seeing a programme about one",
+            B: "reading an article about one",
+            C: "watching one at work"
+          }
+        },
+        {
+          q: 34,
+          text: "What does Scott say about the sound engineering course he did?",
+          options: {
+            A: "It provided some useful opportunities to gain experience.",
+            B: "Some of the information taught on it was out of date.",
+            C: "The tutors on it had lots of music industry knowledge."
+          }
+        },
+        {
+          q: 35,
+          text: "How did Scott feel at the first concert he worked at?",
+          options: {
+            A: "certain the band would be happy with the sound",
+            B: "concerned the sound was too loud for the audience",
+            C: "astonished by how clear the sound was in the venue"
+          }
+        },
+        {
+          q: 36,
+          text: "What does Scott find most enjoyable about working in recording studios?",
+          options: {
+            A: "watching the musicians' reactions to the finished songs",
+            B: "getting the most out of the musicians' equipment",
+            C: "socialising with the musicians"
+          }
+        },
+        {
+          q: 37,
+          text: "What does Scott suggest about a singer called Fran?",
+          options: {
+            A: "She's more talented than she realises.",
+            B: "She'd be successful if she practised more.",
+            C: "She should put more of her music on the internet."
+          }
+        },
+        {
+          q: 38,
+          text: "Scott says that the most challenging aspect of his job is",
+          options: {
+            A: "working irregular hours.",
+            B: "meeting the recording deadlines.",
+            C: "pleasing artists' record labels."
+          }
+        },
+        {
+          q: 39,
+          text: "Scott says he has developed a reputation for",
+          options: {
+            A: "making each band that he records sound unique.",
+            B: "using surprising recording methods with bands.",
+            C: "listening carefully to what bands want."
+          }
+        },
+        {
+          q: 40,
+          text: "What would Scott most like to do in the future?",
+          options: {
+            A: "write and record his own music",
+            B: "act as manager for a rock band",
+            C: "organise a large music festival"
+          }
+        }
+      ],
+
+      markScheme: [
+        {
+          exercise: "Exercise 1",
+          range: "Questions 1 – 8",
+          color: "sky",
+          items: [
+            { q: 1, ans: "C" },
+            { q: 2, ans: "D" },
+            { q: 3, ans: "C" },
+            { q: 4, ans: "A" },
+            { q: 5, ans: "B" },
+            { q: 6, ans: "B" },
+            { q: 7, ans: "A" },
+            { q: 8, ans: "D" }
+          ]
+        },
+        {
+          exercise: "Exercise 2",
+          range: "Questions 9 – 18",
+          color: "indigo",
+          items: [
+            { q: 9, ans: "B" },
+            { q: 10, ans: "C" },
+            { q: 11, ans: "A" },
+            { q: 12, ans: "B" },
+            { q: 13, ans: "B" },
+            { q: 14, ans: "A" },
+            { q: 15, ans: "B" },
+            { q: 16, ans: "C" },
+            { q: 17, ans: "A" },
+            { q: 18, ans: "C" }
+          ]
+        },
+        {
+          exercise: "Exercise 3",
+          range: "Questions 19 – 26",
+          color: "teal",
+          items: [
+            { q: 19, ans: "C" },
+            { q: 20, ans: "B" },
+            { q: 21, ans: "A" },
+            { q: 22, ans: "A" },
+            { q: 23, ans: "C" },
+            { q: 24, ans: "A" },
+            { q: 25, ans: "C" },
+            { q: 26, ans: "C" }
+          ]
+        },
+        {
+          exercise: "Exercise 4",
+          range: "Questions 27 – 32",
+          color: "amber",
+          items: [
+            { q: 27, ans: "F" },
+            { q: 28, ans: "D" },
+            { q: 29, ans: "B" },
+            { q: 30, ans: "G" },
+            { q: 31, ans: "E" },
+            { q: 32, ans: "A" }
+          ]
+        },
+        {
+          exercise: "Exercise 5",
+          range: "Questions 33 – 40",
+          color: "purple",
+          items: [
+            { q: 33, ans: "C" },
+            { q: 34, ans: "C" },
+            { q: 35, ans: "B" },
+            { q: 36, ans: "A" },
+            { q: 37, ans: "A" },
+            { q: 38, ans: "B" },
+            { q: 39, ans: "C" },
+            { q: 40, ans: "C" }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. RENDERING FUNCTIONS FOR EACH EXERCISE SLIDE
+    // =========================================================================
+    function handleEx1ImgError(imgEl, baseName) {
+      // Try .jpg automatically if .png was not found; otherwise show clean horizontal placeholder
+      if (!imgEl.dataset.triedJpg) {
+        imgEl.dataset.triedJpg = "true";
+        imgEl.src = `${baseName}.jpg`;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = `https://placehold.co/1200x340/f8fafc/475569?text=Place+${baseName}.png+or+${baseName}.jpg+in+folder`;
+      }
+    }
+
+    function renderExercise1() {
+      const container = document.getElementById("ex1-container");
+      container.innerHTML = examData.ex1
+        .map(
+          (item) => `
+          <article data-q="${item.q}" class="ex1-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-3 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-sm shrink-0">
+                Q${item.q}
+              </span>
+              <h3 class="text-lg font-bold text-slate-900 leading-snug">${item.text}</h3>
+            </div>
+
+            <!-- Horizontal Screenshot Slot (q1image.png / q1image.jpg) + A B C D Strip -->
+            <div class="rounded-xl border-2 border-slate-200 bg-white overflow-hidden">
+              <div class="w-full aspect-[3.5/1] bg-slate-50 flex items-center justify-center overflow-hidden">
+                <img
+                  src="${item.imgBase}.png"
+                  alt="Question ${item.q} visual options A, B, C, D"
+                  onerror="handleEx1ImgError(this, '${item.imgBase}')"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="grid grid-cols-4 border-t border-slate-200 bg-slate-50 py-2">
+                ${["A", "B", "C", "D"]
+                  .map(
+                    (letter) => `
+                    <div class="flex items-center justify-center">
+                      <span class="w-8 h-8 rounded-full bg-slate-900 text-white font-extrabold text-base flex items-center justify-center shadow-sm">
+                        ${letter}
+                      </span>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function filterEx1(mode) {
+      document.querySelectorAll(".ex1-filter").forEach((btn) => {
+        btn.className = "ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition";
+      });
+      const activeBtn = document.getElementById(`ex1-btn-${mode}`);
+      if (activeBtn) {
+        activeBtn.className = "ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition";
+      }
+
+      document.querySelectorAll(".ex1-card").forEach((card) => {
+        const qNum = parseInt(card.getAttribute("data-q"), 10);
+        if (mode === "all") {
+          card.style.display = "flex";
+        } else if (mode === "1-4") {
+          card.style.display = qNum <= 4 ? "flex" : "none";
+        } else if (mode === "5-8") {
+          card.style.display = qNum >= 5 ? "flex" : "none";
+        }
+      });
+    }
+
+    function renderExercise2() {
+      const container = document.getElementById("ex2-container");
+      container.innerHTML = examData.ex2
+        .map(
+          (group, idx) => `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-indigo-50 border-b border-indigo-100 px-6 py-3 flex items-center gap-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-indigo-600 text-white">
+                Extract ${idx + 1}
+              </span>
+              <p class="text-base font-bold text-indigo-950">${group.intro}</p>
+            </div>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${group.questions
+                .map(
+                  (qObj) => `
+                  <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <div class="flex items-start gap-3 mb-3">
+                      <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-sm shrink-0">
+                        Q${qObj.q}
+                      </span>
+                      <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${qObj.text}</h3>
+                    </div>
+                    <ul class="space-y-2">
+                      ${Object.entries(qObj.options)
+                        .map(
+                          ([letter, label]) => `
+                          <li class="flex items-center gap-3 bg-white px-3.5 py-2.5 rounded-lg border border-slate-200 text-base text-slate-800">
+                            <span class="w-7 h-7 rounded-md bg-slate-800 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                              ${letter}
+                            </span>
+                            <span>${label}</span>
+                          </li>
+                        `
+                        )
+                        .join("")}
+                    </ul>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderMultipleChoiceGrid(containerId, items, badgeBg, badgeText) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items
+        .map(
+          (qObj) => `
+          <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-3 mb-4">
+              <span class="px-3 py-1 rounded-lg ${badgeBg} ${badgeText} font-extrabold text-sm shrink-0">
+                Q${qObj.q}
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${qObj.text}</h3>
+            </div>
+            <ul class="space-y-2">
+              ${Object.entries(qObj.options)
+                .map(
+                  ([letter, label]) => `
+                  <li class="flex items-center gap-3 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 text-base text-slate-800">
+                    <span class="w-7 h-7 rounded-md bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                      ${letter}
+                    </span>
+                    <span>${label}</span>
+                  </li>
+                `
+                )
+                .join("")}
+            </ul>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderExercise4() {
+      const statementsEl = document.getElementById("ex4-statements");
+      statementsEl.innerHTML = examData.ex4.statements
+        .map(
+          (st) => `
+          <div class="flex items-center gap-3.5 p-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
+            <span class="w-8 h-8 rounded-lg bg-amber-600 text-white font-extrabold text-base flex items-center justify-center shrink-0">
+              ${st.letter}
+            </span>
+            <span class="text-base sm:text-lg font-medium text-slate-900">${st.text}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const speakersEl = document.getElementById("ex4-speakers");
+      speakersEl.innerHTML = examData.ex4.speakers
+        .map(
+          (sp) => `
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-sm">
+                Q${sp.q}
+              </span>
+              <span class="text-lg font-bold text-slate-900">${sp.label}</span>
+            </div>
+            <div class="px-4 py-1.5 rounded-lg border-2 border-dashed border-slate-300 text-xs font-bold uppercase tracking-wider text-slate-400">
+              Letter A – H
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // 3. EXERCISE-BY-EXERCISE ANSWER KEY REVEAL
+    // =========================================================================
+    const revealedState = [false, false, false, false, false];
+
+    function renderAnswerKey() {
+      const container = document.getElementById("answers-container");
+      const colorMap = {
+        sky: { badge: "bg-sky-600", pill: "bg-sky-100 text-sky-900 border-sky-300" },
+        indigo: { badge: "bg-indigo-600", pill: "bg-indigo-100 text-indigo-900 border-indigo-300" },
+        teal: { badge: "bg-teal-600", pill: "bg-teal-100 text-teal-900 border-teal-300" },
+        amber: { badge: "bg-amber-600", pill: "bg-amber-100 text-amber-900 border-amber-300" },
+        purple: { badge: "bg-purple-600", pill: "bg-purple-100 text-purple-900 border-purple-300" }
+      };
+
+      container.innerHTML = examData.markScheme
+        .map((ex, idx) => {
+          const isShown = revealedState[idx];
+          const theme = colorMap[ex.color];
+          return `
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-md ${theme.badge} text-white font-bold text-xs mb-1">
+                      ${ex.exercise}
+                    </span>
+                    <h3 class="text-lg font-extrabold text-slate-900">${ex.range}</h3>
+                  </div>
+                  <button
+                    onclick="toggleExerciseAnswers(${idx})"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition shadow-sm ${
+                      isShown
+                        ? "bg-slate-200 hover:bg-slate-300 text-slate-800"
+                        : "bg-emerald-600 hover:bg-emerald-500 text-white"
+                    }"
+                  >
+                    ${isShown ? "Hide Answers" : "Reveal Answers"}
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${ex.items
+                    .map(
+                      (row) => `
+                      <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-sm font-bold text-slate-600">Q${row.q}</span>
+                        ${
+                          isShown
+                            ? `<span class="w-8 h-8 rounded-lg border ${theme.pill} font-extrabold text-base flex items-center justify-center">${row.ans}</span>`
+                            : `<span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-400 font-bold text-sm flex items-center justify-center">?</span>`
+                        }
+                      </div>
+                    `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleExerciseAnswers(index) {
+      revealedState[index] = !revealedState[index];
+      renderAnswerKey();
+    }
+
+    function revealAllAnswers(show) {
+      for (let i = 0; i < revealedState.length; i++) {
+        revealedState[i] = show;
+      }
+      renderAnswerKey();
+    }
+
+    // =========================================================================
+    // 4. SLIDE NAVIGATION & KEYBOARD SHORTCUTS
+    // =========================================================================
+    let currentSlide = 0;
+    const totalSlides = 7;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+
+      document.querySelectorAll(".slide-panel").forEach((panel, i) => {
+        panel.classList.toggle("active", i === currentSlide);
+      });
+
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        const pillIdx = parseInt(pill.getAttribute("data-nav"), 10);
+        if (pillIdx === 6) {
+          pill.className =
+            pillIdx === currentSlide
+              ? "nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-emerald-500 text-slate-950 shadow"
+              : "nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-900/70 text-emerald-300 border border-emerald-700/50 hover:bg-emerald-800";
+        } else {
+          pill.className =
+            pillIdx === currentSlide
+              ? "nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-sky-500 text-slate-950 shadow"
+              : "nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700";
+        }
+      });
+
+      document.getElementById("btnPrev").disabled = currentSlide === 0;
+      document.getElementById("btnNext").disabled = currentSlide === totalSlides - 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.code === "ArrowRight") {
+        nextSlide();
+      } else if (e.code === "ArrowLeft") {
+        prevSlide();
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        if (audioEl.paused) {
+          playAudio();
+        } else {
+          pauseAudio();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 5. AUDIO PLAYER CONTROLS (0510_s26_sf_22.mp3 + PLAY / PAUSE / STOP)
+    // =========================================================================
+    const audioEl = document.getElementById("examAudio");
+    const seekBar = document.getElementById("seekBar");
+    const currentTimeEl = document.getElementById("currentTime");
+    const totalDurationEl = document.getElementById("totalDuration");
+    const statusBadge = document.getElementById("audioStatusBadge");
+    const audioPulse = document.getElementById("audioPulse");
+    const audioToast = document.getElementById("audioToast");
+
+    function formatTime(secs) {
+      if (isNaN(secs) || !isFinite(secs)) return "00:00";
+      const mins = Math.floor(secs / 60);
+      const remSecs = Math.floor(secs % 60);
+      return `${String(mins).padStart(2, "0")}:${String(remSecs).padStart(2, "0")}`;
+    }
+
+    function updateAudioUI(state) {
+      if (state === "playing") {
+        statusBadge.textContent = "Playing";
+        statusBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300";
+        audioPulse.className = "w-3 h-3 rounded-full bg-emerald-400 animate-ping";
+      } else if (state === "paused") {
+        statusBadge.textContent = "Paused";
+        statusBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300";
+        audioPulse.className = "w-3 h-3 rounded-full bg-amber-400";
+      } else {
+        statusBadge.textContent = "Stopped";
+        statusBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300";
+        audioPulse.className = "w-3 h-3 rounded-full bg-slate-600";
+      }
+    }
+
+    function playAudio() {
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            audioToast.classList.add("hidden");
+            updateAudioUI("playing");
+          })
+          .catch(() => {
+            audioToast.classList.remove("hidden");
+            updateAudioUI("stopped");
+          });
+      }
+    }
+
+    function pauseAudio() {
+      audioEl.pause();
+      updateAudioUI("paused");
+    }
+
+    function stopAudio() {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      seekBar.value = 0;
+      currentTimeEl.textContent = "00:00";
+      updateAudioUI("stopped");
+    }
+
+    audioEl.addEventListener("loadedmetadata", () => {
+      totalDurationEl.textContent = formatTime(audioEl.duration);
+      seekBar.max = audioEl.duration || 100;
+      audioToast.classList.add("hidden");
+    });
+
+    audioEl.addEventListener("timeupdate", () => {
+      currentTimeEl.textContent = formatTime(audioEl.currentTime);
+      if (!isNaN(audioEl.duration) && audioEl.duration > 0) {
+        seekBar.max = audioEl.duration;
+        seekBar.value = audioEl.currentTime;
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      updateAudioUI("stopped");
+    });
+
+    audioEl.addEventListener("error", () => {
+      audioToast.classList.remove("hidden");
+    });
+
+    seekBar.addEventListener("input", () => {
+      audioEl.currentTime = parseFloat(seekBar.value);
+      currentTimeEl.textContent = formatTime(audioEl.currentTime);
+    });
+
+    // Optional file picker so teacher can select audio1.mp3 manually if stored elsewhere
+    document.getElementById("audioFilePicker").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const objectURL = URL.createObjectURL(file);
+      audioEl.src = objectURL;
+      document.getElementById("trackLabel").textContent = file.name;
+      audioToast.classList.add("hidden");
+      stopAudio();
+    });
+
+    // =========================================================================
+    // 6. 1-PAGE STUDENT ANSWER SHEET (PRINT / PDF)
+    // =========================================================================
+    function renderStudentAnswerSheet() {
+      const grid = document.getElementById("studentSheetGrid");
+
+      const topExercises = [
+        { title: "Exercise 1 (Q1 – Q8)", start: 1, end: 8, letters: ["A", "B", "C", "D"] },
+        { title: "Exercise 2 (Q9 – Q18)", start: 9, end: 18, letters: ["A", "B", "C"] },
+        { title: "Exercise 3 (Q19 – Q26)", start: 19, end: 26, letters: ["A", "B", "C"] }
+      ];
+
+      const buildRow = (q, letters, extraLabel = "") => {
+        const bubbles = letters
+          .map(
+            (ltr) => `
+            <span class="w-[18px] h-[18px] rounded-full border-[1.5px] border-slate-800 text-[10px] font-bold flex items-center justify-center text-slate-900 leading-none">
+              ${ltr}
+            </span>
+          `
+          )
+          .join("");
+
+        return `
+          <div class="flex items-center gap-3 py-1 px-2.5 border-b border-slate-200 last:border-b-0">
+            <div class="flex items-center gap-1.5 shrink-0 ${extraLabel ? "w-24" : "w-6"}">
+              <span class="font-extrabold text-xs text-slate-900">${q}.</span>
+              ${extraLabel ? `<span class="text-[11px] font-semibold text-slate-700">${extraLabel}</span>` : ""}
+            </div>
+            <div class="flex items-center gap-2">${bubbles}</div>
+          </div>
+        `;
+      };
+
+      // Top 3 Columns: Exercise 1 (Q1-8), Exercise 2 (Q9-18), Exercise 3 (Q19-26) with ~0.5in column gutters
+      const topRowHTML = `
+        <div class="grid grid-cols-3 gap-6 items-start">
+          ${topExercises
+            .map((sec) => {
+              const rows = [];
+              for (let q = sec.start; q <= sec.end; q++) {
+                rows.push(buildRow(q, sec.letters));
+              }
+              return `
+                <div class="border border-slate-800 rounded overflow-hidden">
+                  <div class="bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wide">
+                    ${sec.title}
+                  </div>
+                  <div>${rows.join("")}</div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+
+      // Chronological Next: Exercise 4 (Q27-32) with Speaker 1 - Speaker 6 labels
+      const ex4Rows = [];
+      for (let q = 27; q <= 32; q++) {
+        ex4Rows.push(buildRow(q, ["A", "B", "C", "D", "E", "F", "G", "H"], `Speaker ${q - 26}`));
+      }
+      const ex4HTML = `
+        <div class="border border-slate-800 rounded overflow-hidden">
+          <div class="bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wide">
+            Exercise 4 (Q27 – Q32) — Match Speaker to Letter A–H
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-slate-300">
+            <div>${ex4Rows.slice(0, 3).join("")}</div>
+            <div>${ex4Rows.slice(3).join("")}</div>
+          </div>
+        </div>
+      `;
+
+      // Chronological Final: Exercise 5 (Q33-40) split neatly into 2 columns
+      const ex5Rows = [];
+      for (let q = 33; q <= 40; q++) {
+        ex5Rows.push(buildRow(q, ["A", "B", "C"]));
+      }
+      const ex5HTML = `
+        <div class="border border-slate-800 rounded overflow-hidden">
+          <div class="bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wide">
+            Exercise 5 (Q33 – Q40)
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-slate-300">
+            <div>${ex5Rows.slice(0, 4).join("")}</div>
+            <div>${ex5Rows.slice(4).join("")}</div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = topRowHTML + ex4HTML + ex5HTML;
+    }
+
+    function openAnswerSheetModal() {
+      document.getElementById("answerSheetModal").classList.remove("hidden");
+    }
+
+    function closeAnswerSheetModal() {
+      document.getElementById("answerSheetModal").classList.add("hidden");
+    }
+
+    function printStudentSheet() {
+      window.print();
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ALL SLIDES ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderExercise1();
+      renderExercise2();
+      renderMultipleChoiceGrid("ex3-container", examData.ex3, "bg-teal-100", "text-teal-800");
+      renderExercise4();
+      renderMultipleChoiceGrid("ex5-container", examData.ex5, "bg-purple-100", "text-purple-800");
+      renderAnswerKey();
+      renderStudentAnswerSheet();
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
