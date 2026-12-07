@@ -278,26 +278,77 @@
     <!-- SLIDE 1: EXERCISE 1 (QUESTIONS 1 - 8, VISUAL MULTIPLE CHOICE)         -->
     <!-- ===================================================================== -->
     <section id="slide-1" class="slide-panel">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-3">
-            <span class="bg-sky-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 1</span>
-            <h2 class="text-2xl font-extrabold text-slate-900">Questions 1 – 8</h2>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="bg-sky-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">Exercise 1</span>
+              <h2 class="text-2xl font-extrabold text-slate-900">Questions 1 – 8</h2>
+            </div>
+            <p class="text-slate-600 mt-1 text-base max-w-3xl">
+              You will hear eight short recordings. For each question, choose the correct answer, <strong>A, B, C or D</strong>. You will hear each recording twice.
+            </p>
           </div>
-          <p class="text-slate-600 mt-1 text-base">
-            You will hear eight short recordings. For each question, choose the correct answer, <strong>A, B, C or D</strong>. You will hear each recording twice.
-          </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+              <button onclick="setEx1View('single')" id="ex1-view-single" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">One at a time</button>
+              <button onclick="setEx1View('all')" id="ex1-view-all" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition">Show all 8</button>
+            </div>
+            <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer select-none" title="Advance the question automatically using the saved timings">
+              <input type="checkbox" id="ex1FollowAudio" checked onchange="toggleEx1Follow(this.checked)" class="w-4 h-4 accent-sky-600" />
+              Follow audio
+            </label>
+          </div>
         </div>
-        <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
-          <span class="text-xs font-bold text-slate-500 px-2">Filter View:</span>
-          <button onclick="filterEx1('all')" id="ex1-btn-all" class="ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All (1–8)</button>
-          <button onclick="filterEx1('1-4')" id="ex1-btn-1-4" class="ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white">Q1–4</button>
-          <button onclick="filterEx1('5-8')" id="ex1-btn-5-8" class="ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white">Q5–8</button>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-500">
+          <span>⌨️ <kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-50">←</kbd> / <kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-50">→</kbd> change question</span>
+          <span>Shift + <kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-50">←</kbd> / <kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-50">→</kbd> change exercise</span>
+          <span><kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-50">Space</kbd> play / pause</span>
         </div>
       </div>
 
-      <!-- Container populated by JS with crisp SVG illustrations for Q1-Q8 -->
-      <div id="ex1-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      <!-- ============ ONE-QUESTION-AT-A-TIME VIEW (default) ============ -->
+      <div id="ex1-single-view">
+        <div id="ex1-timing-bar" class="mb-4 rounded-xl border px-4 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2"></div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <span id="ex1-single-badge" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-sm">Q1</span>
+            <div id="ex1-dots" class="flex items-center gap-1.5"></div>
+          </div>
+
+          <h3 id="ex1-single-text" class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-snug min-h-[2.25rem]"></h3>
+
+          <div class="mt-5 rounded-2xl border-2 border-slate-200 bg-white overflow-hidden">
+            <div class="w-full aspect-[3.5/1] min-h-[220px] bg-slate-50 flex items-center justify-center overflow-hidden">
+              <img id="ex1-single-img" alt="Question visual options" class="w-full h-full object-contain" />
+            </div>
+            <div class="grid grid-cols-4 border-t border-slate-200 bg-slate-50 py-3">
+              <div class="flex items-center justify-center"><span class="w-9 h-9 rounded-full bg-slate-900 text-white font-extrabold text-base flex items-center justify-center shadow-sm">A</span></div>
+              <div class="flex items-center justify-center"><span class="w-9 h-9 rounded-full bg-slate-900 text-white font-extrabold text-base flex items-center justify-center shadow-sm">B</span></div>
+              <div class="flex items-center justify-center"><span class="w-9 h-9 rounded-full bg-slate-900 text-white font-extrabold text-base flex items-center justify-center shadow-sm">C</span></div>
+              <div class="flex items-center justify-center"><span class="w-9 h-9 rounded-full bg-slate-900 text-white font-extrabold text-base flex items-center justify-center shadow-sm">D</span></div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <button onclick="ex1Prev()" id="ex1PrevBtn" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold text-sm transition">
+              ← Previous
+            </button>
+            <span id="ex1Counter" class="text-xs sm:text-sm font-bold text-slate-500">Question 1 of 8</span>
+            <button onclick="ex1Next()" id="ex1NextBtn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow transition">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ ALL-QUESTIONS OVERVIEW VIEW ============ -->
+      <div id="ex1-all-view" class="hidden">
+        <div id="ex1-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -1042,6 +1093,42 @@
       }
     }
 
+    // -----------------------------------------------------------------------
+    // Exercise 1: one-question-at-a-time presentation with audio-follow cues
+    // -----------------------------------------------------------------------
+    // Start time (in seconds) of each question in 0510_s26_sf_22.mp3.
+    // Q1 = 00:00, Q2 = 01:52, Q3 = 03:19, Q4 = 04:40,
+    // Q5 = 06:02, Q6 = 07:28, Q7 = 08:47, Q8 = 10:15.
+    const EX1_DEFAULT_CUES = [0, 112, 199, 280, 362, 448, 527, 615];
+    const EX1_CUE_KEY = "ex1Cues_v2";
+    const ex1State = {
+      index: 0,
+      view: "single", // "single" | "all"
+      follow: true,
+      cues: EX1_DEFAULT_CUES.slice() // cue[i] = audio start time (seconds) for question i
+    };
+
+    function loadEx1Cues() {
+      try {
+        const raw = localStorage.getItem(EX1_CUE_KEY);
+        const arr = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(arr) && arr.length === examData.ex1.length) {
+          return arr.map((v, i) => (i === 0 ? 0 : typeof v === "number" && isFinite(v) ? v : null));
+        }
+      } catch (e) {
+        /* ignore corrupt storage */
+      }
+      return EX1_DEFAULT_CUES.slice();
+    }
+
+    function saveEx1Cues() {
+      try {
+        localStorage.setItem(EX1_CUE_KEY, JSON.stringify(ex1State.cues));
+      } catch (e) {
+        /* storage may be unavailable (file:// private mode) */
+      }
+    }
+
     function renderExercise1() {
       const container = document.getElementById("ex1-container");
       container.innerHTML = examData.ex1
@@ -1085,25 +1172,132 @@
         .join("");
     }
 
-    function filterEx1(mode) {
-      document.querySelectorAll(".ex1-filter").forEach((btn) => {
-        btn.className = "ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition";
-      });
-      const activeBtn = document.getElementById(`ex1-btn-${mode}`);
-      if (activeBtn) {
-        activeBtn.className = "ex1-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition";
+    function renderEx1Single() {
+      const item = examData.ex1[ex1State.index];
+      if (!item) return;
+
+      document.getElementById("ex1-single-badge").textContent = `Q${item.q}`;
+      document.getElementById("ex1-single-text").textContent = item.text;
+      document.getElementById("ex1Counter").textContent = `Question ${ex1State.index + 1} of ${examData.ex1.length}`;
+
+      const img = document.getElementById("ex1-single-img");
+      delete img.dataset.triedJpg;
+      img.onerror = () => handleEx1ImgError(img, item.imgBase);
+      img.alt = `Question ${item.q} visual options A, B, C, D`;
+      img.src = `${item.imgBase}.png`;
+
+      document.getElementById("ex1-dots").innerHTML = examData.ex1
+        .map(
+          (q, i) => `
+          <button onclick="ex1GoTo(${i})" title="Question ${q.q}" class="w-7 h-7 rounded-lg text-[11px] font-extrabold transition ${
+            i === ex1State.index ? "bg-sky-600 text-white shadow" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+          }">${q.q}</button>
+        `
+        )
+        .join("");
+
+      document.getElementById("ex1PrevBtn").disabled = ex1State.index === 0;
+      document.getElementById("ex1NextBtn").disabled = ex1State.index === examData.ex1.length - 1;
+
+      renderEx1TimingBar();
+    }
+
+    function renderEx1TimingBar() {
+      const bar = document.getElementById("ex1-timing-bar");
+      if (!bar) return;
+      const saved = ex1State.cues.filter((c, i) => i > 0 && c != null).length;
+      const isDefault = ex1State.cues.every((c, i) => c === EX1_DEFAULT_CUES[i]);
+
+      let theme, msg;
+      if (saved >= examData.ex1.length - 1) {
+        theme = "bg-emerald-50 border-emerald-200 text-emerald-800";
+        msg = isDefault
+          ? `✅ Built-in timings loaded for all 8 questions — the screen follows the recording automatically.`
+          : `✅ Custom timings saved for all 8 questions — the screen follows the recording automatically.`;
+      } else if (saved === 0) {
+        theme = "bg-sky-50 border-sky-200 text-sky-800";
+        msg = `🎧 No timing saved yet. Play the recording, then press <strong>Next →</strong> as each new question is announced. The timings are remembered for next lesson.`;
+      } else {
+        theme = "bg-amber-50 border-amber-200 text-amber-800";
+        msg = `🎧 Timing saved up to <strong>Q${saved + 1}</strong>. Keep pressing <strong>Next →</strong> at each new question to finish the setup.`;
       }
 
-      document.querySelectorAll(".ex1-card").forEach((card) => {
-        const qNum = parseInt(card.getAttribute("data-q"), 10);
-        if (mode === "all") {
-          card.style.display = "flex";
-        } else if (mode === "1-4") {
-          card.style.display = qNum <= 4 ? "flex" : "none";
-        } else if (mode === "5-8") {
-          card.style.display = qNum >= 5 ? "flex" : "none";
-        }
-      });
+      bar.className = `mb-4 rounded-xl border px-4 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 ${theme}`;
+      bar.innerHTML = `
+        <span class="flex-1 min-w-[240px]">${msg}</span>
+        <button onclick="resetEx1Cues()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-[11px] font-bold transition shrink-0">
+          Restore built-in timings
+        </button>
+      `;
+    }
+
+    function setEx1View(view) {
+      ex1State.view = view === "all" ? "all" : "single";
+      document.getElementById("ex1-single-view").classList.toggle("hidden", ex1State.view !== "single");
+      document.getElementById("ex1-all-view").classList.toggle("hidden", ex1State.view !== "all");
+
+      const activeCls = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition";
+      const idleCls = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition";
+      document.getElementById("ex1-view-single").className = ex1State.view === "single" ? activeCls : idleCls;
+      document.getElementById("ex1-view-all").className = ex1State.view === "all" ? activeCls : idleCls;
+
+      if (ex1State.view === "single") renderEx1Single();
+    }
+
+    function toggleEx1Follow(on) {
+      ex1State.follow = on;
+      if (on) syncEx1ToAudio();
+    }
+
+    function ex1GoTo(index) {
+      if (index < 0 || index >= examData.ex1.length) return;
+      ex1State.index = index;
+      renderEx1Single();
+    }
+
+    // While the audio is playing with "Follow audio" on, pressing Next records
+    // the current timestamp as the start of the next question.
+    function captureEx1Cue(index, time) {
+      const prevCue = ex1State.cues[index - 1];
+      if (prevCue != null && time <= prevCue + 1) return; // too close to be real
+      ex1State.cues[index] = Math.round(time * 10) / 10;
+      for (let j = index + 1; j < ex1State.cues.length; j++) {
+        if (ex1State.cues[j] != null && ex1State.cues[j] <= time) ex1State.cues[j] = null;
+      }
+      saveEx1Cues();
+      renderEx1TimingBar();
+    }
+
+    function ex1Next() {
+      if (ex1State.index >= examData.ex1.length - 1) return;
+      const target = ex1State.index + 1;
+      if (ex1State.follow && !audioEl.paused && !audioEl.ended && audioEl.currentTime > 0) {
+        captureEx1Cue(target, audioEl.currentTime);
+      }
+      ex1GoTo(target);
+    }
+
+    function ex1Prev() {
+      ex1GoTo(ex1State.index - 1);
+    }
+
+    function syncEx1ToAudio(force = false) {
+      if (ex1State.view !== "single" || !ex1State.follow) return;
+      if (!force && (audioEl.paused || audioEl.ended)) return;
+      const t = audioEl.currentTime;
+      let idx = 0;
+      for (let i = 0; i < ex1State.cues.length; i++) {
+        const cue = ex1State.cues[i];
+        if (cue != null && t + 0.15 >= cue) idx = i;
+      }
+      if (idx !== ex1State.index) ex1GoTo(idx);
+    }
+
+    function resetEx1Cues() {
+      if (!confirm("Restore the built-in question timings for Exercise 1?")) return;
+      ex1State.cues = EX1_DEFAULT_CUES.slice();
+      saveEx1Cues();
+      ex1GoTo(0);
     }
 
     function renderExercise2() {
@@ -1330,6 +1524,12 @@
       document.getElementById("btnPrev").disabled = currentSlide === 0;
       document.getElementById("btnNext").disabled = currentSlide === totalSlides - 1;
       window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Keep the one-at-a-time Exercise 1 view in step with the recording.
+      if (currentSlide === 1) {
+        renderEx1Single();
+        syncEx1ToAudio();
+      }
     }
 
     function prevSlide() {
@@ -1341,10 +1541,34 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      if (e.code === "ArrowRight") {
+      const tag = e.target.tagName;
+      const inputType = (e.target.type || "").toLowerCase();
+      const isTypingOrSlider =
+        tag === "TEXTAREA" ||
+        (tag === "INPUT" && inputType !== "checkbox" && inputType !== "radio" && inputType !== "button");
+      if (isTypingOrSlider) return;
+
+      // Shift + arrows always change exercise; plain arrows step through the
+      // questions while the one-at-a-time Exercise 1 view is showing.
+      if (e.shiftKey && (e.code === "ArrowRight" || e.code === "ArrowLeft")) {
+        e.preventDefault();
+        if (e.code === "ArrowRight") nextSlide();
+        else prevSlide();
+        return;
+      }
+
+      if (currentSlide === 1 && ex1State.view === "single" && (e.code === "ArrowRight" || e.code === "ArrowLeft")) {
+        e.preventDefault();
+        if (e.code === "ArrowRight") ex1Next();
+        else ex1Prev();
+        return;
+      }
+
+      if (e.code === "ArrowRight" || e.code === "PageDown") {
+        e.preventDefault();
         nextSlide();
-      } else if (e.code === "ArrowLeft") {
+      } else if (e.code === "ArrowLeft" || e.code === "PageUp") {
+        e.preventDefault();
         prevSlide();
       } else if (e.code === "Space") {
         e.preventDefault();
@@ -1397,6 +1621,12 @@
           .then(() => {
             audioToast.classList.add("hidden");
             updateAudioUI("playing");
+            // Playing from the very start: open Exercise 1 on Question 1 together with the audio.
+            if (audioEl.currentTime < 2) {
+              if (currentSlide === 0) goToSlide(1);
+              if (currentSlide === 1 && ex1State.view === "single") ex1GoTo(0);
+            }
+            syncEx1ToAudio();
           })
           .catch(() => {
             audioToast.classList.remove("hidden");
@@ -1416,6 +1646,8 @@
       seekBar.value = 0;
       currentTimeEl.textContent = "00:00";
       updateAudioUI("stopped");
+      // Rewound to the start, so put Exercise 1 back on Question 1.
+      if (ex1State.view === "single") ex1GoTo(0);
     }
 
     audioEl.addEventListener("loadedmetadata", () => {
@@ -1430,7 +1662,11 @@
         seekBar.max = audioEl.duration;
         seekBar.value = audioEl.currentTime;
       }
+      syncEx1ToAudio();
     });
+
+    // Scrub while paused should still jump the slide to the right question.
+    audioEl.addEventListener("seeked", () => syncEx1ToAudio(true));
 
     audioEl.addEventListener("ended", () => {
       updateAudioUI("stopped");
@@ -1614,7 +1850,10 @@
     // 7. INITIALIZE ALL SLIDES ON LOAD
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
+      ex1State.cues = loadEx1Cues();
       renderExercise1();
+      setEx1View("single");
+      renderEx1Single();
       renderExercise2();
       renderMultipleChoiceGrid("ex3-container", examData.ex3, "bg-teal-100", "text-teal-800");
       renderExercise4();
